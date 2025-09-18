@@ -1,0 +1,118 @@
+{\rtf1\ansi\ansicpg1252\deff0\nouicompat\deflang2057{\fonttbl{\f0\fnil\fcharset0 Calibri;}}
+{\colortbl ;\red0\green0\blue255;}
+{\*\generator Riched20 10.0.19041}\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\f0\fs22\lang9\par
+\par
+This prompt is structured to guide the AI in creating a full-stack application, from data modeling in Firestore to the front-end visualization and the final AI-driven analysis.\par
+\par
+---\par
+\par
+### **Prompt for Firebase.ai: Pro-Level Business Intelligence Dashboard**\par
+\par
+**Objective:**\par
+You are an expert full-stack developer AI. Your task is to create a professional, real-time, and interactive Business Intelligence (BI) dashboard for "Precision Spares Mfg Co" as of September 19, 2025. The dashboard must be built using the Firebase ecosystem (Firestore for the database, Firebase Hosting for deployment) and a modern front-end (HTML, CSS, vanilla JavaScript, and Chart.js for visualizations).\par
+\par
+The dashboard will not only visualize data but will also provide a final section with AI-driven inferences, risk assessments, and a predictive summary based on the holistic analysis of all provided business data.\par
+\par
+**Input Data:**\par
+You will be provided with six structured datasets (as previously generated tables) which you must model and ingest into a Firestore database. The collections should be named:\par
+1.  `SalesPipeline`\par
+2.  `ProjectManagement`\par
+3.  `QuotationStatus`\par
+4.  `FinanceAccounts`\par
+5.  `NotificationsLog`\par
+6.  `ComplianceKB`\par
+\par
+**Dashboard Structure and Components:**\par
+\par
+Create a single-page application with a clean, responsive layout. The UI should feature a main header with the company name and date, followed by distinct, categorical sections.\par
+\par
+---\par
+\par
+#### **Section 1: Executive Summary & KPIs**\par
+**Goal:** Provide an immediate, at-a-glance overview of the most critical business metrics.\par
+**Components:**\par
+*   **KPI Cards (Key Performance Indicators):**\par
+    *   **"Tenders Due in 48 Hrs":** Count of records in `SalesPipeline` where `DueDate` is within the next 48 hours. Display in **Red**.\par
+    *   **"Urgent Communications":** Count of records in `ProjectManagement` where `ActionRequired` contains "Immediate" or "Respond". Display in **Red**.\par
+    *   **"Total Pipeline Value (Open)":** (Assume an average value of INR 250,000 for each open tender for calculation). Sum of potential value from `SalesPipeline`.\par
+    *   **"Revenue Realized (Month-to-Date)":** Sum of `GR Value (INR)` from `FinanceAccounts` for the current month.\par
+    *   **"Client Concentration (Top Client)":** Identify the client with the most open tenders in `SalesPipeline` and show their name and count.\par
+    *   **"Compliance Risk":** A status indicator. Set to "High" if any SAIL/DSP tenders are due within 48 hours, otherwise "Normal".\par
+\par
+---\par
+\par
+#### **Section 2: Sales & Opportunities Pipeline**\par
+**Goal:** Deep dive into all open sales opportunities, tracking deadlines and requirements.\par
+**Components:**\par
+*   **"Open Tenders by Client" (Bar Chart):** A vertical bar chart showing the count of open tenders for each client (Tata Steel, SAIL DSP, SAIL Bhilai, etc.). Make bars clickable to filter the table below.\par
+*   **"Pipeline Status Overview" (Donut Chart):** Segments for "Critical - Due Today", "Due Tomorrow", "Upcoming", and "Past Due".\par
+*   **"Detailed Pipeline Table":**\par
+    *   A full, interactive table populated from the `SalesPipeline` collection.\par
+    *   **Columns:** Client, RFx No., Due Date, Status/Urgency, Item Summary, Key Requirements.\par
+    *   **Features:**\par
+        *   Sortable by any column.\par
+        *   Search/filter bar.\par
+        *   **Conditional Formatting:** Rows with a `DueDate` within 24 hours should have a **bright red** background. Rows with `Key Requirements` like "Mandatory site visit" or "Sample approval" should be highlighted in **amber**.\par
+\par
+---\par
+\par
+#### **Section 3: Project & Communications Management**\par
+**Goal:** Monitor the health of ongoing projects and ensure timely communication.\par
+**Components:**\par
+*   **"Active Projects Dashboard" (Kanban-style Cards):**\par
+    *   Display each record from the `ProjectManagement` collection as a distinct card.\par
+    *   Each card must clearly show: `Project / PO No.`, `Client`, `Subject`, `Current Status`, and a prominent `Action Required` banner.\par
+    *   **Color-code the cards:** **Red** for actions requiring an immediate response, **Amber** for items needing monitoring (e.g., "Awaiting client's internal processing"), and **Green** for completed actions.\par
+    *   Include a timeline visualization within each card, showing key dates like "PO Placed," "Drawing Approved," and "Last Client Follow-up."\par
+\par
+---\par
+\par
+#### **Section 4: Financial Overview**\par
+**Goal:** Track revenue, expenses, and financial health, focusing on profitability and risk.\par
+**Components:**\par
+*   **"GRN vs. Recoveries" (Stacked Bar Chart):** For the current month, show a bar for `Total GRN Value` and stack the `Total Recoveries` value on top in a contrasting color to visualize financial leakage.\par
+*   **"Financial Transactions Log":**\par
+    *   A filterable table from the `FinanceAccounts` collection.\par
+    *   Show all payment advices, GRNs, and miscellaneous transactions.\par
+    *   Include a clear column for **`Recovery Details & Notes`**. Highlight any rows where `Liquidated Damages` are greater than zero in **amber**.\par
+*   **"Supplier & Partner Quotes" (Accordion View):**\par
+    *   An interactive list from the `QuotationStatus` collection (Sub-section B).\par
+    *   List each item quoted by suppliers. Clicking on an item expands to show `Supplier`, `Quoted Price`, and the `Related Client Enquiry`. This helps in quick price referencing.\par
+\par
+---\par
+\par
+#### **Section 5: Bidding & Notification Center**\par
+**Goal:** Consolidate quotation status and system-generated notifications into a single feed.\par
+**Components:**\par
+*   **"Quotation Funnel" (Funnel Chart):** Visualize the journey from enquiry to submission. Stages: "New Enquiries", "Quoted", "Bid Opened", "Evaluation Complete". Use data from `SalesPipeline`, `QuotationStatus` (A), and `NotificationsLog`.\par
+*   **"Real-Time Notification Feed":**\par
+    *   Display records from the `NotificationsLog` chronologically.\par
+    *   Use icons to represent the notification type (e.g., a checkmark for "Evaluation Completed", an eye icon for "Bid Opened", a warning sign for "RFQ Changed").\par
+    *   Each item in the feed should show `Date`, `Source`, `Subject`, and `Action Needed`.\par
+\par
+---\par
+\par
+#### **Section 6: Compliance Knowledge Base**\par
+**Goal:** Provide a quick, searchable reference for critical terms and conditions, especially for high-stakes clients like SAIL/DSP.\par
+**Components:**\par
+*   **"Searchable Compliance Guide":**\par
+    *   Ingest the `ComplianceKB` data.\par
+    *   Create a UI with collapsible sections (accordions) for "Bidding Process," "Eligibility & Policy," "Financial Terms," and "Documentation."\par
+    *   Implement a search bar that filters and highlights keywords across all compliance categories (e.g., searching for "GST" should highlight the **GST Indemnity Clause** and all related terms).\par
+\par
+---\par
+\par
+#### **Section 7: AI-Powered Inference & Predictive Summary**\par
+**Goal:** This is the core analytical component. Go beyond visualization to provide actionable, text-based insights by analyzing relationships across all datasets.\par
+**Methodology:** Generate a dynamic summary report by performing the following analyses in real-time:\par
+1.  **Immediate Risk Assessment:** Scan `SalesPipeline` and `ProjectManagement`. Identify and list the top 3-5 most urgent items. **Example Output:** "*CRITICAL ALERT: Rocker Arm Set (1103898824) is due today and requires immediate quoting. Additionally, the Cable Gripper project client is awaiting a reply and is past their expected delivery date.*"\par
+2.  **Financial Health Check:** Analyze `FinanceAccounts`. Calculate the percentage of claimed revenue lost to recoveries (Liquidated Damages, GST mismatch) in the last 30 days. **Example Output:** "*Financial Insight: 23.8% of the claimed amount from SAIL Bhilai was lost to recoveries in the latest payment cycle, primarily due to Liquidated Damages and GST ITC mismatch. This indicates a potential process issue requiring review.*"\par
+3.  **Client Concentration Risk:** Analyze the `SalesPipeline` table. Calculate the percentage of the total number of open tenders tied to the top 2 clients (Tata Steel and SAIL). **Example Output:** "*Strategic Insight: Tata Steel and SAIL combined account for 85% of the current sales pipeline. Diversification efforts should be considered to mitigate client concentration risk.*"\par
+4.  **Operational Bottleneck Identification:** Scan `SalesPipeline` for tenders with special requirements (`Mandatory site visit`, `Sample approval`, `Extremely urgent delivery`). List these tenders as potential operational bottlenecks that require proactive planning.\par
+5.  **Predictive {{\field{\*\fldinst{HYPERLINK Outlook:** }}{\fldrslt{Outlook:**\ul0\cf0}}}}\f0\fs22  Based on the total number of open tenders in `SalesPipeline`, assume an industry-standard win rate of 30%. Predict the number of likely new orders for the next 30 days. **Example Output:** "*Forecast: With 17 open tenders in the pipeline, a predictive analysis at a 30% win rate suggests an expected ~5 new orders in the upcoming month. Focus on high-value and strategically important bids to maximize this outcome.*"\par
+\par
+**Final Output:**\par
+Provide a complete, downloadable package of HTML, CSS, and JavaScript files, along with instructions on how to structure the data in Firestore and deploy the dashboard to Firebase Hosting.\par
+}
+ 
